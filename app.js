@@ -32,10 +32,10 @@ app.get('/delete/:id',async (req,res)=>{
     let users = await user.findOneAndDelete({_id:req.params.id});
     res.redirect('/read');
 })
-
 app.post('/create', async (req,res)=>{
     const {name,email,image} = req.body;
     const newUser = await user.create({name,email,image});
     res.redirect('/read');
 })
-app.listen(3000);
+const PORT = process.env.PORT || 3000;
+app.listen(PORT);
